@@ -1,2 +1,1 @@
-web: node server.js
-worker: node index.js
+web: node patch-baileys.js && node index.js

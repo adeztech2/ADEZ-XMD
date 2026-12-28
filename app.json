@@ -1,16 +1,63 @@
 {
   "name": "ADEZ XMD",
-  "description": "WhatsApp bot by Arnold Adez",
-  "repository": "https://github.com/adeztech2/ADEZ-XMD",
-  "keywords": ["node", "whatsapp", "bot"],
+  "description": "ADEZ XMD \u2014 Fast, powerful WhatsApp bot.",
+  "website": "https://github.com/adeztech2/baileys#readme",
+  "repository": "https://github.com/adeztech2/baileys.git",
+  "logo": "https://raw.githubusercontent.com/adeztech2/baileys/main/Malone.jpg",
+  "success_url": "/",
+  "keywords": [
+    "whatsapp-bot",
+    "baileys",
+    "nodejs",
+    "heroku",
+    "whatsapp bot",
+    "wa bot",
+    "adez-xmd"
+  ],
+  "scripts": {
+    "postdeploy": "echo 'ADEZ XMD has been successfully deployed\u2705'"
+  },
+  "build": {
+    "languages": [
+      "nodejs"
+    ]
+  },
   "env": {
-    "SESSION_ID": {
-      "description": "Session ID from the pairing page. Leave empty on first deploy.",
+    "SESSION": {
+      "description": "\ud83d\udd11 Required \u2013 Your WhatsApp session ID (generated after linking the bot).",
+      "required": true
+    },
+    "DEVICE": {
+      "description": "Device mode: android (default) or ios. Android uses interactive buttons; iOS uses text-only responses(for a reason). Accepted values: android, ios, default.",
+      "required": true,
+      "value": "default"
+    },
+    "HEROKU_APP_NAME": {
+      "description": "For auto-update: your Heroku app name. Set with HEROKU_API_KEY, then .vupdate redeploys latest GitHub main.",
       "required": false
+    },
+    "HEROKU_API_KEY": {
+      "description": "For auto-update: Heroku API key (Account Settings > API Key). Never share it in chat.",
+      "required": false
+    },
+    "AUTO_UPDATE": {
+      "description": "Heroku auto-update check every 15 min (true/false). Needs HEROKU_APP_NAME + HEROKU_API_KEY.",
+      "required": false,
+      "value": "true"
     }
   },
-  "formation": {
-    "web": { "quantity": 1 },
-    "worker": { "quantity": 1 }
-  }
+  "addons": [
+    {
+      "plan": "heroku-postgresql",
+      "as": "DATABASE"
+    }
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    },
+    {
+      "url": "https://github.com/clhuang/heroku-buildpack-webp-binaries.git"
+    }
+  ]
 }
