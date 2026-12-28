@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/malonex-logo.png" alt="ADEZ XMD" width="100%" />
-
 <br/><br/>
 
 <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&weight=800&size=28&pause=1000&color=00E5FF&center=true&vCenter=true&width=600&lines=ADEZ XMD;POWERFUL+WHATSAPP+BOT" alt="ADEZ XMD" />
@@ -14,7 +12,7 @@
 
 <p><b>ADEZ XMD — Fast, powerful WhatsApp bot.</b></p>
 
-<a href="https://heroku.com/deploy?template=https://github.com/adeztech2/baileys">
+<a href="https://heroku.com/deploy?template=https://github.com/adeztech2/ADEZ-XMD">
   <img src="https://img.shields.io/badge/DEPLOY%20ON%20HEROKU-6762A6?style=for-the-badge&logo=heroku&logoColor=white" alt="Deploy on Heroku" height="48" />
 </a>
 
@@ -31,13 +29,13 @@
 ## 🚀 How to Deploy ADEZ XMD
 
 ### Step 1: Get your SESSION ID
-1. Open the only official pairing site: https://www.adezxmd.nx.kg
+1. Open a pairing site: https://adez-pair.vercel.app, https://www.adezxmd.nx.kg or https://pair.stanyxpro.com
 2. Enter your WhatsApp number with country code (e.g. `2547XXXXXXXX`)
 3. Tap **Get Pairing Code**, then on WhatsApp go to **Settings → Linked Devices → Link a Device → Link with phone number** and enter the code
 4. The bot sends your `SESSION_ID` to your own WhatsApp — copy it. Never share it with anyone.
 
 ### Step 2A: Deploy on Render (Docker)
-1. Go to [render.com](https://render.com) → **New → Web Service** → connect this repo `adeztech2/baileys`
+1. Go to [render.com](https://render.com) → **New → Web Service** → connect this repo `adeztech2/ADEZ-XMD`
 2. Runtime: **Docker** (the included `Dockerfile` uses Node 22)
 3. Add Environment Variables:
    - `SESSION` = your SESSION_ID from Step 1

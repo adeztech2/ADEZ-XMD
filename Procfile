@@ -1,1 +1,1 @@
-web: node patch-baileys.js && node index.js
+web: node index.js

@@ -1,13 +1,11 @@
 {
   "name": "adez-xmd",
   "version": "2.0.0",
-  "description": "ADEZ XMD — Fast, powerful WhatsApp bot.",
+  "description": "ADEZ XMD \u2014 Fast, powerful WhatsApp bot.",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node index.js",
-    "prestart": "node patch-baileys.js",
-    "postinstall": "node lib/bootPatch-cli.mjs"
+    "start": "node index.js"
   },
   "engines": {
     "node": "22.x"

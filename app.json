@@ -1,9 +1,8 @@
 {
   "name": "ADEZ XMD",
   "description": "ADEZ XMD \u2014 Fast, powerful WhatsApp bot.",
-  "website": "https://github.com/adeztech2/baileys#readme",
-  "repository": "https://github.com/adeztech2/baileys.git",
-  "logo": "https://raw.githubusercontent.com/adeztech2/baileys/main/Malone.jpg",
+  "website": "https://github.com/adeztech2/ADEZ-XMD#readme",
+  "repository": "https://github.com/adeztech2/ADEZ-XMD.git",
   "success_url": "/",
   "keywords": [
     "whatsapp-bot",
