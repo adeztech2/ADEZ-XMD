@@ -30,19 +30,6 @@
       "description": "Device mode: android (default) or ios. Android uses interactive buttons; iOS uses text-only responses(for a reason). Accepted values: android, ios, default.",
       "required": true,
       "value": "default"
-    },
-    "HEROKU_APP_NAME": {
-      "description": "For auto-update: your Heroku app name. Set with HEROKU_API_KEY, then .vupdate redeploys latest GitHub main.",
-      "required": false
-    },
-    "HEROKU_API_KEY": {
-      "description": "For auto-update: Heroku API key (Account Settings > API Key). Never share it in chat.",
-      "required": false
-    },
-    "AUTO_UPDATE": {
-      "description": "Heroku auto-update check every 15 min (true/false). Needs HEROKU_APP_NAME + HEROKU_API_KEY.",
-      "required": false,
-      "value": "true"
     }
   },
   "addons": [
