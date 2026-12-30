@@ -1,8 +1,8 @@
 {
   "name": "ADEZ XMD",
   "description": "ADEZ XMD \u2014 Fast, powerful WhatsApp bot.",
-  "website": "https://github.com/adeztech2/ADEZ-XMD#readme",
-  "repository": "https://github.com/adeztech2/ADEZ-XMD.git",
+  "website": "https://github.com/adeztech2/baylies#readme",
+  "repository": "https://github.com/adeztech2/baylies.git",
   "success_url": "/",
   "keywords": [
     "whatsapp-bot",
@@ -23,13 +23,22 @@
   },
   "env": {
     "SESSION": {
-      "description": "\ud83d\udd11 Required \u2013 Your WhatsApp session ID (generated after linking the bot).",
-      "required": true
+      "description": "Optional alternative name for SESSION_ID. Leave blank if SESSION_ID is set.",
+      "required": false
     },
     "DEVICE": {
       "description": "Device mode: android (default) or ios. Android uses interactive buttons; iOS uses text-only responses(for a reason). Accepted values: android, ios, default.",
       "required": true,
       "value": "default"
+    },
+    "SESSION_ID": {
+      "description": "\ud83d\udd11 Required \u2013 Your SESSION_ID from https://www.adezxmd.nx.kg (sent to your own WhatsApp).",
+      "required": true
+    },
+    "OWNER_NUMBER": {
+      "description": "Owner number with country code, e.g. 254111783552",
+      "required": true,
+      "value": "254111783552"
     }
   },
   "addons": [
