@@ -1,50 +1,8 @@
 {
-  "name": "ADEZ XMD",
-  "description": "ADEZ XMD \u2014 Fast, powerful WhatsApp bot.",
-  "website": "https://github.com/adeztech2/baylies#readme",
-  "repository": "https://github.com/adeztech2/baylies.git",
-  "success_url": "/",
-  "keywords": [
-    "whatsapp-bot",
-    "baileys",
-    "nodejs",
-    "heroku",
-    "whatsapp bot",
-    "wa bot",
-    "adez-xmd"
-  ],
-  "scripts": {
-    "postdeploy": "echo 'ADEZ XMD has been successfully deployed\u2705'"
-  },
-  "build": {
-    "languages": [
-      "nodejs"
-    ]
-  },
-  "env": {
-    "SESSION": {
-      "description": "Optional alternative name for SESSION_ID. Leave blank if SESSION_ID is set.",
-      "required": false
-    },
-    "DEVICE": {
-      "description": "Device mode: android (default) or ios. Android uses interactive buttons; iOS uses text-only responses(for a reason). Accepted values: android, ios, default.",
-      "required": true,
-      "value": "default"
-    },
-    "SESSION_ID": {
-      "description": "\ud83d\udd11 Required \u2013 Your SESSION_ID from https://www.adezxmd.nx.kg (sent to your own WhatsApp).",
-      "required": true
-    },
-    "OWNER_NUMBER": {
-      "description": "Owner number with country code, e.g. 254111783552",
-      "required": true,
-      "value": "254111783552"
-    }
-  },
   "addons": [
     {
-      "plan": "heroku-postgresql",
-      "as": "DATABASE"
+      "as": "DATABASE",
+      "plan": "heroku-postgresql:essential-0"
     }
   ],
   "buildpacks": [
@@ -54,5 +12,45 @@
     {
       "url": "https://github.com/clhuang/heroku-buildpack-webp-binaries.git"
     }
-  ]
+  ],
+  "description": "ADEZ XMD - Fast, powerful WhatsApp bot.",
+  "env": {
+    "DEVICE": {
+      "description": "Device mode: android (default) or ios. Accepted values: android, ios, default.",
+      "required": true,
+      "value": "default"
+    },
+    "MODE": {
+      "description": "Bot mode: private (default) or public.",
+      "required": true,
+      "value": "private"
+    },
+    "OWNER_NUMBER": {
+      "description": "Owner number with country code, e.g. 254111783552",
+      "required": true,
+      "value": "254111783552"
+    },
+    "SESSION": {
+      "description": "Optional alternative name for SESSION_ID. Leave blank if SESSION_ID is set.",
+      "required": false
+    },
+    "SESSION_ID": {
+      "description": "Required - Your SESSION_ID from https://www.adezxmd.nx.kg (sent to your own WhatsApp).",
+      "required": true
+    }
+  },
+  "keywords": [
+    "whatsapp-bot",
+    "baileys",
+    "nodejs",
+    "heroku",
+    "adez-xmd"
+  ],
+  "name": "adez-xmd",
+  "repository": "https://github.com/adeztech2/ADEZ-XMD",
+  "scripts": {
+    "postdeploy": "echo ADEZ XMD has been successfully deployed"
+  },
+  "success_url": "/",
+  "website": "https://github.com/adeztech2/ADEZ-XMD"
 }
