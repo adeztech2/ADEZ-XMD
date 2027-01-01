@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/malonex-logo.png" alt="ADEZ XMD" width="100%" />
+
 # ADEZ XMD
 
 **ADEZ XMD — Fast, powerful WhatsApp bot.**
@@ -9,11 +11,11 @@ By **Arnold Adez** · Adez Tech Nexus · +254111783552
 <a href="https://www.adezxmd.nx.kg/">
   <img src="https://img.shields.io/badge/PAIRING%20SITE-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Pairing Site" height="48" />
 </a>
-<a href="https://heroku.com/deploy?template=https://github.com/adeztech2/baylies">
+<a href="https://heroku.com/deploy?template=https://github.com/adeztech2/ADEZ-XMD">
   <img src="https://img.shields.io/badge/DEPLOY%20ON%20HEROKU-6762A6?style=for-the-badge&logo=heroku&logoColor=white" alt="Deploy on Heroku" height="48" />
 </a>
 
-**Deploy repo:** https://github.com/adeztech2/baylies
+**Deploy repo:** https://github.com/adeztech2/ADEZ-XMD
 **Official pair site:** https://www.adezxmd.nx.kg
 **Official channel:** https://whatsapp.com/channel/0029VbEd5oaFcowAOEmPku1R
 
@@ -27,7 +29,7 @@ This bot uses an unofficial WhatsApp connection (Baileys). **Test on a spare num
 
 ## Step 1: Fork and star
 
-1. Open https://github.com/adeztech2/baylies
+1. Open https://github.com/adeztech2/ADEZ-XMD
 2. Tap **Star** ⭐, then **Fork** to copy the deploy repo to your own GitHub account.
 3. Deploy from your fork, so updates and your settings stay under your control.
 
@@ -42,28 +44,28 @@ This bot uses an unofficial WhatsApp connection (Baileys). **Test on a spare num
 
 ### Option A: Heroku
 
-1. Click **Deploy on Heroku** above (it uses https://github.com/adeztech2/baylies), or deploy your fork from the Heroku dashboard.
+1. Click **Deploy on Heroku** above (it uses https://github.com/adeztech2/ADEZ-XMD), or deploy your fork from the Heroku dashboard.
 2. Fill in `SESSION_ID` (from Step 2) and `OWNER_NUMBER` (your number with country code, e.g. `2547XXXXXXXX`).
 3. Click **Deploy App**, then under **Resources** turn on the **web** dyno.
 4. Send `.menu` on WhatsApp to test.
 
 ### Option B: Render
 
-1. Go to [render.com](https://render.com) → **New → Web Service** → connect your fork of `adeztech2/baylies`.
+1. Go to [render.com](https://render.com) → **New → Web Service** → connect your fork of `adeztech2/ADEZ-XMD`.
 2. Runtime: **Node**, build command `npm install`, start command `npm start` (the included `render.yaml` sets this up for you).
 3. Add environment variables `SESSION_ID` and `OWNER_NUMBER` (see table below).
 4. Click **Deploy**. When the logs show the bot connected, send `.menu` on WhatsApp.
 
 ### Option C: Railway
 
-1. Go to [railway.app](https://railway.app) → **New Project → Deploy from GitHub repo** → select your fork of `adeztech2/baylies`.
+1. Go to [railway.app](https://railway.app) → **New Project → Deploy from GitHub repo** → select your fork of `adeztech2/ADEZ-XMD`.
 2. Add variables `SESSION_ID` and `OWNER_NUMBER`. The included `railway.json` sets the start command.
 3. Deploy, then send `.menu` on WhatsApp to test.
 
 ### Option D: Docker
 
 ```bash
-git clone https://github.com/adeztech2/baylies.git
+git clone https://github.com/adeztech2/ADEZ-XMD.git
 cd baylies
 docker build -t adez-xmd .
 docker run -d --name adez-xmd \
@@ -77,7 +79,7 @@ docker run -d --name adez-xmd \
 Requires **Node.js 22**.
 
 ```bash
-git clone https://github.com/adeztech2/baylies.git
+git clone https://github.com/adeztech2/ADEZ-XMD.git
 cd baylies
 npm install
 cp .env.example .env   # then edit .env and paste your SESSION_ID
@@ -91,7 +93,7 @@ npm start
 | `SESSION_ID` | ✅ | Session ID from https://www.adezxmd.nx.kg (sent to your own WhatsApp). `SESSION` is also accepted. |
 | `OWNER_NUMBER` | ✅ | Owner number(s) with country code, comma-separated, e.g. `254111783552` |
 | `PREFIX` | ❌ | Command prefix (default: `.`) |
-| `MODE` | ❌ | `public` or `private` (default: `public`) |
+| `MODE` | ❌ | `public` or `private` (default: `private`) |
 | `BOT_NAME` | ❌ | Bot name (default: `ADEZ XMD`) |
 | `OWNER_NAME` | ❌ | Owner display name (default: `Arnold Adez`) |
 | `BRAND` | ❌ | Brand name (default: `Adez Tech Nexus`) |
@@ -101,8 +103,8 @@ npm start
 
 ## Updating
 
-- Send `.update` on WhatsApp to check for a newer version from https://github.com/adeztech2/baylies, then redeploy on your host.
-- On Render/Railway/Heroku, sync your fork with `adeztech2/baylies` and redeploy.
+- Send `.update` on WhatsApp to check for a newer version from https://github.com/adeztech2/ADEZ-XMD, then redeploy on your host.
+- On Render/Railway/Heroku, sync your fork with `adeztech2/ADEZ-XMD` and redeploy.
 
 ## Support
 

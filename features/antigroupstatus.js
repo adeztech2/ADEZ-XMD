@@ -1,0 +1,170 @@
+import { getGroupSettings, addWarn, resetWarn, getWarnLimit } from '../database/config.js';
+import { resolveTargetJid, resolveSenderJid } from '../lib/lidResolver.js';
+
+import { legacyCard } from '../lib/brand.js';
+
+const OWNER_NUMBERS = ['254111783552', '254184273466', '2541186262049', '254107349826', '254101579396'];
+const DEV_NUMBER = OWNER_NUMBERS[0];
+
+const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
+
+const _idsOf = (p) => {
+    const ids = new Set();
+    for (const v of [p?.phoneNumber, p?.phone_number, p?.pn, p?.id, p?.jid, p?.lid]) {
+        const n = _num(v);
+        if (n) ids.add(n);
+    }
+    return ids;
+};
+
+const isDevJid = (jid) => OWNER_NUMBERS.includes(_num(jid));
+
+const fmt = (msg) => `${legacyCard(`ANTIGROUPSTATUS`, `${msg}`)}`;
+
+const WRAPPERS = ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension', 'deviceSentMessage', 'documentWithCaptionMessage'];
+const CONTENT_KEYS = ['extendedTextMessage', 'imageMessage', 'videoMessage', 'documentMessage', 'audioMessage', 'stickerMessage'];
+
+function _unwrapLayers(msg) {
+    const layers = [];
+    let cur = msg;
+    for (let i = 0; i < 6 && cur && typeof cur === 'object'; i++) {
+        layers.push(cur);
+        let inner = null;
+        for (const w of WRAPPERS) {
+            if (cur[w]?.message) { inner = cur[w].message; break; }
+        }
+        if (!inner) break;
+        cur = inner;
+    }
+    return layers;
+}
+
+function _hasGroupStatusMarker(content) {
+    if (!content || typeof content !== 'object') return false;
+    if (content.contextInfo?.isGroupStatus === true) return true;
+    for (const k of CONTENT_KEYS) {
+        if (content[k]?.contextInfo?.isGroupStatus === true) return true;
+    }
+    return false;
+}
+
+export function isGroupStatusMessage(msg) {
+    if (!msg || typeof msg !== 'object') return false;
+    for (const layer of _unwrapLayers(msg)) {
+        if (layer.groupStatusMessageV2 || layer.groupStatusMessage) return true;
+        if (_hasGroupStatusMarker(layer)) return true;
+    }
+    return false;
+}
+
+export default async (client, m, Owner = false) => {
+    try {
+        if (!m || !m.chat || !m.chat.endsWith('@g.us')) return;
+        if (m.key?.fromMe) return;
+        if (Owner) return;
+        if (isDevJid(m.sender)) return;
+
+        const groupSettings = await getGroupSettings(m.chat);
+        const mode = (groupSettings.antigroupstatus || 'off').toLowerCase();
+        if (mode === 'off') return;
+
+        if (!isGroupStatusMessage(m.message)) return;
+
+        const groupMetadata = await client.groupMetadata(m.chat);
+        const participants = groupMetadata.participants || [];
+
+        let sender = await resolveSenderJid(m.sender, m.chat, client, m.key).catch(() => null);
+        if (!sender || String(sender).endsWith('@lid')) {
+            sender = resolveTargetJid(m.sender, participants) || sender || m.sender;
+        }
+        if (!sender) return;
+
+        const senderIds = new Set([m.sender, m.key?.participant, m.key?.participantAlt, sender].map(_num).filter(Boolean));
+        const botIds = new Set([client.user?.id, client.user?.lid].map(_num).filter(Boolean));
+        const _isAdminP = (p) => p.admin === 'admin' || p.admin === 'superadmin';
+        const isAdmin = participants.some(p => _isAdminP(p) && [..._idsOf(p)].some(n => senderIds.has(n)));
+        const isBotAdmin = participants.some(p => _isAdminP(p) && [..._idsOf(p)].some(n => botIds.has(n)));
+
+        if (isAdmin) return;
+
+        const username = _num(sender) || sender.split('@')[0];
+
+        if (!isBotAdmin) {
+            await client.sendMessage(m.chat, {
+                text: fmt(`@${username} posted a group status.
+Make me admin to enable enforcement.`),
+                mentions: [sender] });
+            return;
+        }
+
+        try {
+            if (typeof client.deleteGroupStatus === 'function') {
+                await client.deleteGroupStatus(m.chat, {
+                    id: m.key.id,
+                    participant: m.key.participant || m.sender,
+                    fromMe: false
+                });
+            } else {
+                await client.sendMessage(m.chat, {
+                    delete: {
+                        remoteJid: m.chat,
+                        fromMe: false,
+                        id: m.key.id,
+                        participant: m.key.participant || m.sender
+                    }
+                });
+            }
+        } catch {}
+
+        if (mode === 'delete' || mode === 'on') {
+            await client.sendMessage(m.chat, {
+                text: fmt(`🚫 @${username}, group status posts are not allowed here.
+Message deleted.`),
+                mentions: [sender]
+            });
+            return;
+        }
+
+        if (mode === 'kick') {
+            try {
+                await client.groupParticipantsUpdate(m.chat, [sender], 'remove');
+                await client.sendMessage(m.chat, {
+                    text: fmt(`🚨 @${username} KICKED!
+Reason: group status posts are not allowed here
+Kick mode enabled.`),
+                    mentions: [sender]
+                });
+            } catch {}
+            return;
+        }
+
+        const MAX_WARNS = await getWarnLimit(m.chat);
+        const newCount = await addWarn(m.chat, username);
+        const remaining = MAX_WARNS - newCount;
+
+        if (newCount >= MAX_WARNS) {
+            await resetWarn(m.chat, username);
+            try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
+            await client.sendMessage(m.chat, {
+                text: fmt(`🚨 @${username} KICKED!
+Reason: group status posts are not allowed here
+Warns: ${newCount}/${MAX_WARNS}
+Warn limit reached.
+Warn count wiped clean.`),
+                mentions: [sender]
+            });
+            return;
+        }
+
+        await client.sendMessage(m.chat, {
+            text: fmt(`⚠️ @${username}, warned!
+Reason: group status posts are not allowed here
+Message deleted.
+Warns: ${newCount}/${MAX_WARNS}
+${remaining} warnings remaining.`),
+            mentions: [sender]
+        });
+    } catch (err) {
+        console.error('[ANTIGROUPSTATUS] Error:', err.message);
+    }
+};

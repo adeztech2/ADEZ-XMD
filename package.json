@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
+    "prestart": "node patch-baileys.js",
+    "postinstall": "node lib/bootPatch-cli.mjs",
     "build": "echo ADEZ XMD build ok"
   },
   "engines": {
@@ -52,5 +54,10 @@
   },
   "overrides": {
     "sharp": "^0.34.0"
+  },
+  "optionalDependencies": {
+    "bufferutil": "^4.0.8",
+    "canvas": "^2.11.2",
+    "canvacord": "^5.4.10"
   }
 }
